@@ -1,0 +1,84 @@
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+from .forms import TodoListForm, ItemForm
+from .models import TodoList, Item
+
+def get_list(request, list_id):
+    return get_object_or_404(TodoList, pk=list_id, owner=request.user)
+
+def get_item(request, list_id, item_id):
+    return get_object_or_404(Item, pk=item_id, todo_list_id=list_id, todo_list__owner=request.user)
+
+@login_required
+def list_list(request):
+    lists = TodoList.objects.filter(owner=request.user).order_by("-created_at")
+    return render(request, "lists/list_list.html", {"lists": lists})
+
+@login_required
+def list_detail(request, list_id):
+    todo_list = get_list(request, list_id)
+    items = todo_list.items.order_by("is_done", "created_at")
+    return render(request, "lists/list_detail.html", {"todo_list": todo_list, "items": items, "form": ItemForm()})
+
+@login_required
+def list_create(request):
+    form = TodoListForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        todo_list = form.save(commit=False)
+        todo_list.owner = request.user
+        todo_list.save()
+        return redirect("list_detail", list_id=todo_list.pk)
+    return render(request, "lists/list_form.html", {"form": form, "title": "New list"})
+
+@login_required
+def list_rename(request, list_id):
+    todo_list = get_list(request, list_id)
+    form = TodoListForm(request.POST or None, instance=todo_list)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("list_detail", list_id=todo_list.pk)
+    return render(request, "lists/list_form.html", {"form": form, "title": "Rename list"})
+
+@login_required
+def list_delete(request, list_id):
+    todo_list = get_list(request, list_id)
+    if request.method == "POST":
+        todo_list.delete()
+        return redirect("lists")
+    return render(request, "lists/list_confirm_delete.html", {"todo_list": todo_list})
+
+@login_required
+@require_POST
+def item_add(request, list_id):
+    todo_list = get_list(request, list_id)
+    form = ItemForm(request.POST)
+    if form.is_valid():
+        item = form.save(commit=False)
+        item.todo_list = todo_list
+        item.save()
+    return redirect("list_detail", list_id=list_id)
+
+@login_required
+def item_edit(request, list_id, item_id):
+    item = get_item(request, list_id, item_id)
+    form = ItemForm(request.POST or None, instance=item)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        return redirect("list_detail", list_id=list_id)
+    return render(request, "lists/item_form.html", {"form": form, "todo_list": item.todo_list})
+
+@login_required
+@require_POST
+def item_toggle(request, list_id, item_id):
+    item = get_item(request, list_id, item_id)
+    item.is_done = not item.is_done
+    item.save()
+    return redirect("list_detail", list_id=list_id)
+
+@login_required
+@require_POST
+def item_delete(request, list_id, item_id):
+    item = get_item(request, list_id, item_id)
+    item.delete()
+    return redirect("list_detail", list_id=list_id)
