@@ -23,7 +23,7 @@ if public_url.hostname:
     ALLOWED_HOSTS.append(public_url.hostname)
 
 INSTALLED_APPS = [
-    "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions", "accounts",
+    "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions", "accounts", "lists",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
