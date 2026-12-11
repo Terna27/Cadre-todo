@@ -139,3 +139,293 @@
     padding: 1.25rem 1rem;
   }
 }
+
+
+/* Dashboard section heading */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0 0 .4rem;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #617268;
+}
+
+/* List cards */
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.list-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e1e8e2;
+  border-radius: .75rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.list-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(30, 60, 40, .08);
+}
+
+.list-card h3 {
+  margin: 0 0 .5rem;
+}
+
+.list-card h3 a {
+  color: #203b2b;
+  text-decoration: none;
+}
+
+.list-card p {
+  margin: 0;
+  color: #617268;
+  font-size: .9rem;
+}
+
+.view-list-link {
+  align-self: flex-start;
+  margin-top: 1.25rem;
+  color: #155638;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-list-link:hover,
+.list-card h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Primary action links */
+.primary-link {
+  display: inline-block;
+  padding: .7rem 1rem;
+  background: #155638;
+  color: #fff;
+  border-radius: .5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.primary-link:hover {
+  background: #10442c;
+}
+
+/* Empty state */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: #f8faf8;
+  border: 1px dashed #cbd8ce;
+  border-radius: .75rem;
+}
+
+.empty-state p {
+  color: #617268;
+  margin-bottom: 1.25rem;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* List detail page */
+.task-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.list-management,
+.item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.back-link,
+.secondary-link,
+.edit-link {
+  color: #155638;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.danger-link,
+.delete-button {
+  color: #b42318;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Add task form */
+.add-task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: end;
+}
+
+.add-task-form label {
+  grid-column: 1 / -1;
+  color: #526258;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.add-task-form input {
+  width: 100%;
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1px solid #cbd8ce;
+  border-radius: .5rem;
+  font: inherit;
+}
+
+.add-task-form input:focus {
+  outline: 2px solid #9ac4a7;
+  border-color: #155638;
+}
+
+.primary-button {
+  padding: .8rem 1.2rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #155638;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #10442c;
+}
+
+/* Individual task cards */
+.item-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e1e8e2;
+  border-radius: .65rem;
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  min-width: 0;
+}
+
+.item-text {
+  color: #263d2f;
+  overflow-wrap: anywhere;
+}
+
+.status-button {
+  padding: .4rem .7rem;
+  border: 1px solid #cbd8ce;
+  border-radius: .4rem;
+  background: #f5f8f5;
+  color: #155638;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-button:hover {
+  background: #eaf2ec;
+}
+
+.item-completed {
+  background: #f5f7f5;
+  border-color: #e1e8e2;
+}
+
+.item-completed .item-text {
+  color: #87938a;
+  text-decoration: line-through;
+}
+
+.item-completed .status-button {
+  color: #617268;
+}
+
+/* Item action controls */
+.item-actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.edit-link:hover,
+.danger-link:hover,
+.delete-button:hover,
+.secondary-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive task layout */
+@media (max-width: 600px) {
+  .task-stats {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .item-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .item-content {
+    align-items: flex-start;
+  }
+
+  .item-actions {
+    padding-left: .25rem;
+  }
+}

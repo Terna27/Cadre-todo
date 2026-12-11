@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
 secret_key = os.environ.get("DJANGO_SECRET_KEY")
