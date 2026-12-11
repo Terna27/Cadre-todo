@@ -1,0 +1,123 @@
+/* Dashboard layout */
+.dashboard {
+}
+
+/* Sidebar navigation */
+.sidebar {
+}
+
+/* Main dashboard content */
+.dashboard-content {
+}
+
+/* Top navigation */
+.topbar {
+}
+
+/* Task overview */
+.task-overview {
+}
+
+/* Task creation form */
+.task-form {
+}
+
+/* Task list */
+.task-list {
+}
+
+/* Individual task */
+.task-item {
+}
+
+/* Completed task state */
+.task-item.is-completed {
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+}
+/* Global box sizing keeps element dimensions predictable. */
+* {
+  box-sizing: border-box;
+}
+
+/* Shared page layout and typography. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #18251f;
+  background: #eef4ef;
+}
+
+/* Default content container for authentication pages. */
+main {
+  width: min(100%, 29rem);
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid #c7d6cb;
+  border-radius: 1rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+/* Shared heading and form styles. */
+h1 {
+  margin: .25rem 0 1.25rem;
+  line-height: 1.2;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+/* Shared input and button appearance. */
+input,
+button {
+  font: inherit;
+  border-radius: .5rem;
+  padding: .65rem .8rem;
+  min-width: 0;
+}
+
+input {
+  border: 1px solid #61766a;
+  width: 100%;
+}
+
+button {
+  border: 0;
+  background: #155638;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+a {
+  color: #155638;
+}
+
+/* Form guidance and validation feedback. */
+.helptext {
+  font-size: .875rem;
+  color: #425c4e;
+}
+
+.helptext ul,
+.errorlist {
+  padding-left: 1.25rem;
+  margin: .35rem 0;
+}
+
+.errorlist {
+  color: #851f16;
+}

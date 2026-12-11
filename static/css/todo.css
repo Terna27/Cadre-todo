@@ -1,0 +1,141 @@
+
+/* Dashboard page layout */
+.dashboard-page {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  background: #f5f7f5;
+}
+
+.dashboard-main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.25rem;
+  background: #fff;
+  border-right: 1px solid #e1e8e2;
+}
+
+.sidebar-brand {
+  margin-bottom: 3rem;
+  font-size: 1.15rem;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: .5rem;
+}
+
+.nav-link {
+  padding: .75rem;
+  color: #526258;
+  text-decoration: none;
+  border-radius: .5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #eaf2ec;
+  color: #155638;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+.sidebar-footer button {
+  width: 100%;
+}
+
+/* Main workspace */
+.dashboard-content {
+  min-width: 0;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e1e8e2;
+}
+
+.topbar p,
+.welcome-section p,
+.task-overview p {
+  color: #617268;
+}
+
+.topbar h1 {
+  margin: .25rem 0;
+}
+
+.welcome-section {
+  padding: 2rem 0;
+}
+
+.welcome-section h2,
+.task-overview h2 {
+  margin-bottom: .4rem;
+}
+
+.task-overview,
+.task-form-section,
+.task-list-section {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e1e8e2;
+  border-radius: .75rem;
+}
+
+.task-form-section h2,
+.task-list-section h2 {
+  margin-top: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid #e1e8e2;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-footer {
+    margin-top: 1rem;
+  }
+
+  .dashboard-content {
+    padding: 1.25rem 1rem;
+  }
+}

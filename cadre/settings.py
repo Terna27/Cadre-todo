@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
 secret_key = os.environ.get("DJANGO_SECRET_KEY")
 if not DEBUG and not secret_key:
@@ -23,7 +25,11 @@ if public_url.hostname:
     ALLOWED_HOSTS.append(public_url.hostname)
 
 INSTALLED_APPS = [
-    "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions", "accounts",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.staticfiles",
+    "accounts",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
