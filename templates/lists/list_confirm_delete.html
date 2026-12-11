@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Delete list{% endblock %}
+{% block content %}
+<h1>Delete "{{ todo_list.name }}"?</h1>
+<p>This will delete all items in it.</p>
+<form method="post">{% csrf_token %}<button type="submit">Yes, delete</button> <a href="{% url 'list_detail' todo_list.pk %}">Cancel</a></form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Your lists{% endblock %}
+{% block content %}
+<h1>Your lists</h1>
+<p>Signed in as <strong>{{ request.user.email }}</strong></p>
+<p><a href="{% url 'list_create' %}">+ New list</a></p>
+<ul>
+{% for l in lists %}
+  <li><a href="{% url 'list_detail' l.pk %}">{{ l.name }}</a> — {{ l.open_count }} open</li>
+{% empty %}<li>No lists yet. Create one.</li>{% endfor %}
+</ul>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+{% endblock %}

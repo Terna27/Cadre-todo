@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ todo_list.name }}{% endblock %}
+{% block content %}
+<h1>{{ todo_list.name }}</h1>
+<p><a href="{% url 'lists' %}">← All lists</a> | <a href="{% url 'list_rename' todo_list.pk %}">Rename</a> | <a href="{% url 'list_delete' todo_list.pk %}">Delete</a></p>
+
+<form method="post" action="{% url 'item_add' todo_list.pk %}">{% csrf_token %}{{ form.text }} <button type="submit">Add item</button></form>
+
+<ul>
+{% for item in items %}
+<li {% if item.is_done %}style="text-decoration: line-through; opacity: 0.6;"{% endif %}>
+  <form method="post" action="{% url 'item_toggle' todo_list.pk item.pk %}" style="display:inline">{% csrf_token %}<button type="submit">{% if item.is_done %}Undo{% else %}Done{% endif %}</button></form>
+  {{ item.text }}
+  <a href="{% url 'item_edit' todo_list.pk item.pk %}">Edit</a>
+  <form method="post" action="{% url 'item_delete' todo_list.pk item.pk %}" style="display:inline" onsubmit="return confirm('Delete this item?')">{% csrf_token %}<button type="submit">Delete</button></form>
+</li>
+{% empty %}<li>No items yet.</li>{% endfor %}
+</ul>
+{% endblock %}
