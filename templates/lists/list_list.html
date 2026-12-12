@@ -1,13 +1,179 @@
+
 {% extends "base.html" %}
-{% block title %}Your lists{% endblock %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/todo.css' %}">
+{% endblock %}
+
 {% block content %}
-<h1>Your lists</h1>
-<p>Signed in as <strong>{{ request.user.email }}</strong></p>
-<p><a href="{% url 'list_create' %}">+ New list</a></p>
-<ul>
-{% for l in lists %}
-  <li><a href="{% url 'list_detail' l.pk %}">{{ l.name }}</a> — {{ l.open_count }} open</li>
-{% empty %}<li>No lists yet. Create one.</li>{% endfor %}
-</ul>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <strong>Cadre Todo</strong>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a href="{% url 'lists' %}" class="nav-link active">
+        Dashboard
+      </a>
+
+      <button type="button"
+              class="nav-link dashboard-task-toggle"
+              id="dashboard-task-toggle"
+              aria-expanded="false"
+              aria-controls="dashboard-task-panel">
+        My Tasks
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+      </form>
+    </div>
+  </aside>
+
+  <section class="dashboard-content">
+
+    <!-- Welcome section -->
+    <section class="welcome-section">
+      <h1>Welcome back</h1>
+      <p>Keep track of what needs to get done.</p>
+    </section>
+
+    <!-- My Tasks overview -->
+    <section class="dashboard-task-panel"
+             id="dashboard-task-panel"
+             hidden>
+
+      <div class="section-heading">
+        <div>
+          <h2>Task overview</h2>
+          <p>Your progress across all your lists.</p>
+        </div>
+      </div>
+
+      <div class="task-overview task-stats">
+
+        <div class="stat-card">
+          <span>Total tasks</span>
+          <h2 id="dashboard-total">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span>Pending tasks</span>
+          <h2 id="dashboard-pending">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span>Completed tasks</span>
+          <h2 id="dashboard-completed">0</h2>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- My Lists -->
+    <section class="task-list-section my-lists-section" id="my-lists">
+
+      <div class="section-heading">
+        <h2>My Lists</h2>
+
+        <a href="{% url 'list_create' %}" class="primary-link">
+          + New List
+        </a>
+      </div>
+
+      <div class="list-dropdowns">
+
+        {% for todo_list in lists %}
+          {% if forloop.first %}
+            <a href="{% url 'list_detail' todo_list.pk %}"
+               class="list-dropdown">
+              <span class="list-dropdown-name">
+                {{ todo_list.name }}
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+        {% empty %}
+          <div class="empty-state">
+            <h3>No lists yet</h3>
+            <p>Create your first list to get started.</p>
+          </div>
+        {% endfor %}
+
+        {% if lists|length > 1 %}
+          <details class="all-lists-dropdown">
+            <summary>View all lists</summary>
+
+            <div class="all-lists-content">
+              {% for todo_list in lists %}
+                {% if not forloop.first %}
+                  <a href="{% url 'list_detail' todo_list.pk %}"
+                     class="list-dropdown">
+                    <span class="list-dropdown-name">
+                      {{ todo_list.name }}
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+
+      </div>
+    </section>
+
+    <!-- Hidden task counts for dashboard statistics -->
+    <div hidden>
+      {% for todo_list in lists %}
+        <span class="summary-count-source"
+              data-total="{{ todo_list.items.count }}"
+              data-pending="{{ todo_list.open_count }}">
+        </span>
+      {% endfor %}
+    </div>
+
+  </section>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById("dashboard-task-toggle");
+  const panel = document.getElementById("dashboard-task-panel");
+
+  toggle.addEventListener("click", function () {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    panel.hidden = expanded;
+  });
+
+  // Calculate statistics across all the user's lists.
+  const listSources = document.querySelectorAll(".summary-count-source");
+
+  let total = 0;
+  let pending = 0;
+
+  listSources.forEach(function (source) {
+    total += Number(source.dataset.total || 0);
+    pending += Number(source.dataset.pending || 0);
+  });
+
+  const completed = total - pending;
+
+  document.getElementById("dashboard-total").textContent = total;
+  document.getElementById("dashboard-pending").textContent = pending;
+  document.getElementById("dashboard-completed").textContent = completed;
+});
+</script>
 {% endblock %}
